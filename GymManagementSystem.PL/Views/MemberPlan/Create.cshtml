@@ -1,0 +1,35 @@
+@model MembershipCreateViewModel
+@{
+    ViewData["Title"] = "Assign Plan";
+}
+
+<div class="page-title"><h1 class="h3">Assign Plan to Member</h1></div>
+
+<div class="form-card">
+    <form asp-action="Create" method="post">
+        <div class="row g-3">
+            <div class="col-md-6">
+                <label asp-for="MemberId" class="form-label">Member</label>
+                <select asp-for="MemberId" asp-items="ViewBag.Members" class="form-select">
+                    <option value="">Select member</option>
+                </select>
+                <span asp-validation-for="MemberId" class="text-danger"></span>
+            </div>
+            <div class="col-md-6">
+                <label asp-for="PlanId" class="form-label">Active Plan</label>
+                <select asp-for="PlanId" asp-items="ViewBag.Plans" class="form-select">
+                    <option value="">Select plan</option>
+                </select>
+                <span asp-validation-for="PlanId" class="text-danger"></span>
+            </div>
+        </div>
+        <div class="mt-3">
+            <button type="submit" class="btn btn-primary">Create Membership</button>
+            <a asp-action="Index" class="btn btn-outline-secondary">Cancel</a>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

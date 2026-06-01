@@ -1,0 +1,47 @@
+@model SessionMembersViewModel
+@{
+    ViewData["Title"] = "Session Members";
+}
+
+<div class="page-title">
+    <div>
+        <h1 class="h3">@Model.Session.Description Members</h1>
+        <p class="text-muted mb-0">@Model.Session.StartDate.ToString("g") - @Model.Session.EndDate.ToString("g")</p>
+    </div>
+    <a asp-action="Index" class="btn btn-outline-secondary">Back</a>
+</div>
+
+<div class="table-card">
+    <table class="table table-hover align-middle">
+        <thead class="table-light">
+            <tr>
+                <th>Member</th>
+                <th>Phone</th>
+                <th>Booking Date</th>
+                <th>Attendance</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+        @foreach (var item in Model.Bookings)
+        {
+            <tr>
+                <td>@item.Member?.Name</td>
+                <td>@item.Member?.Phone</td>
+                <td>@item.BookingDate.ToString("g")</td>
+                <td>@(item.IsAttended ? "Attended" : "Not marked")</td>
+                <td class="text-end">
+                    @if (Model.CanMarkAttendance && !item.IsAttended)
+                    {
+                        <form asp-action="MarkAttendance" method="post" class="d-inline">
+                            <input type="hidden" name="id" value="@item.Id" />
+                            <input type="hidden" name="sessionId" value="@Model.Session.Id" />
+                            <button type="submit" class="btn btn-sm btn-outline-success">Mark Attended</button>
+                        </form>
+                    }
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+</div>

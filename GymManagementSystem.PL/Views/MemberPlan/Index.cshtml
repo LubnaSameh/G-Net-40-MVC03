@@ -1,0 +1,44 @@
+@model IEnumerable<Membership>
+@{
+    ViewData["Title"] = "Memberships";
+}
+
+<div class="page-title">
+    <h1 class="h3">Memberships</h1>
+    <a asp-action="Create" class="btn btn-primary">Assign Plan</a>
+</div>
+
+<div class="table-card">
+    <table class="table table-hover align-middle">
+        <thead class="table-light">
+            <tr>
+                <th>Member</th>
+                <th>Plan</th>
+                <th>Start</th>
+                <th>End</th>
+                <th>Status</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Member?.Name</td>
+                <td>@item.Plan?.Name</td>
+                <td>@item.StartDate.ToString("d")</td>
+                <td>@item.EndDate.ToString("d")</td>
+                <td><span class="badge @(item.Status == "Active" ? "text-bg-success" : "text-bg-secondary")">@item.Status</span></td>
+                <td class="text-end">
+                    @if (item.Status == "Active")
+                    {
+                        <form asp-action="Cancel" asp-route-id="@item.Id" method="post" class="d-inline">
+                            <button type="submit" class="btn btn-sm btn-outline-danger">Cancel</button>
+                        </form>
+                    }
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+</div>

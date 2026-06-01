@@ -1,0 +1,23 @@
+@model Session
+@{
+    ViewData["Title"] = "Session Details";
+}
+
+<div class="page-title">
+    <h1 class="h3">@Model.Description</h1>
+    <div class="action-row">
+        <a asp-controller="MemberSession" asp-action="Create" asp-route-sessionId="@Model.Id" class="btn btn-primary">Book</a>
+        <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-outline-secondary">Edit</a>
+        <a asp-action="Index" class="btn btn-outline-secondary">Back</a>
+    </div>
+</div>
+
+<div class="details-card">
+    <dl class="row mb-0">
+        <dt class="col-sm-3">Trainer</dt><dd class="col-sm-9">@Model.Trainer?.Name</dd>
+        <dt class="col-sm-3">Category</dt><dd class="col-sm-9">@Model.Category?.CategoryName</dd>
+        <dt class="col-sm-3">Start</dt><dd class="col-sm-9">@Model.StartDate.ToString("g")</dd>
+        <dt class="col-sm-3">End</dt><dd class="col-sm-9">@Model.EndDate.ToString("g")</dd>
+        <dt class="col-sm-3">Capacity</dt><dd class="col-sm-9">@Model.Bookings.Count / @Model.Capacity</dd>
+    </dl>
+</div>

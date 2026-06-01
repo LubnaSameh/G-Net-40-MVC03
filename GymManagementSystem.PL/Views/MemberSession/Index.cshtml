@@ -1,0 +1,78 @@
+@model MemberSessionIndexViewModel
+@{
+    ViewData["Title"] = "Bookings";
+}
+
+<div class="page-title">
+    <h1 class="h3">Session Booking</h1>
+    <a asp-action="Create" class="btn btn-primary">Book Session</a>
+</div>
+
+<h2 class="h5 mt-3">Upcoming Sessions</h2>
+<div class="table-card mb-4">
+    <table class="table table-hover align-middle">
+        <thead class="table-light"><tr><th>Session</th><th>Start</th><th>Booked</th><th></th></tr></thead>
+        <tbody>
+        @foreach (var item in Model.UpcomingSessions)
+        {
+            <tr>
+                <td>@item.Description</td>
+                <td>@item.StartDate.ToString("g")</td>
+                <td>@item.Bookings.Count / @item.Capacity</td>
+                <td class="text-end">
+                    <div class="action-row justify-content-end">
+                        <a asp-action="Create" asp-route-sessionId="@item.Id" class="btn btn-sm btn-outline-primary">Book</a>
+                        <a asp-action="GetMembersForUpcomingSession" asp-route-id="@item.Id" class="btn btn-sm btn-outline-secondary">Members</a>
+                    </div>
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+</div>
+
+<h2 class="h5">Ongoing Sessions</h2>
+<div class="table-card mb-4">
+    <table class="table table-hover align-middle">
+        <thead class="table-light"><tr><th>Session</th><th>End</th><th>Booked</th><th></th></tr></thead>
+        <tbody>
+        @foreach (var item in Model.OngoingSessions)
+        {
+            <tr>
+                <td>@item.Description</td>
+                <td>@item.EndDate.ToString("g")</td>
+                <td>@item.Bookings.Count / @item.Capacity</td>
+                <td class="text-end">
+                    <a asp-action="GetMembersForOngoingSessions" asp-route-id="@item.Id" class="btn btn-sm btn-outline-secondary">Attendance</a>
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+</div>
+
+<h2 class="h5">Bookings</h2>
+<div class="table-card">
+    <table class="table table-hover align-middle">
+        <thead class="table-light"><tr><th>Member</th><th>Session</th><th>Booking Date</th><th>Attendance</th><th></th></tr></thead>
+        <tbody>
+        @foreach (var item in Model.Bookings)
+        {
+            <tr>
+                <td>@item.Member?.Name</td>
+                <td>@item.Session?.Description</td>
+                <td>@item.BookingDate.ToString("g")</td>
+                <td>@(item.IsAttended ? "Attended" : "Not marked")</td>
+                <td class="text-end">
+                    @if (item.Session?.StartDate > DateTime.Now)
+                    {
+                        <form asp-action="Cancel" asp-route-id="@item.Id" method="post" class="d-inline">
+                            <button type="submit" class="btn btn-sm btn-outline-danger">Cancel</button>
+                        </form>
+                    }
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+</div>

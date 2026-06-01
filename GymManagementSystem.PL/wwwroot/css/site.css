@@ -1,0 +1,375 @@
+html {
+  font-size: 14px;
+  --primary-color: #070093;
+  --surface-color: #ffffff;
+  --border-table-color: #e9ecff;
+  --black-alternative: #242424;
+  --main-duration: 300ms;
+}
+
+@media (min-width: 768px) {
+  html {
+    font-size: 16px;
+  }
+}
+
+.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
+  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+}
+
+html {
+  position: relative;
+  min-height: 100%;
+}
+
+body {
+  margin-bottom: 60px;
+  background: #fff;
+  color: var(--black-alternative);
+  font-family: 'Rubik', sans-serif;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.navbar {
+  font-family: 'Baloo Thambi 2', system-ui;
+}
+
+p,
+pre {
+  font-family: 'Rubik', sans-serif;
+}
+
+button {
+  border: 0;
+  outline: 0;
+}
+
+ul {
+  list-style-type: none;
+}
+
+.navbar-brand img {
+  max-height: 64px;
+  width: auto;
+}
+
+.navbar .navbar-nav a,
+.navbar .navbar-nav button.nav-link {
+  border-radius: 19px;
+  color: var(--black-alternative);
+  transition: color var(--main-duration), background-color var(--main-duration);
+}
+
+.navbar .navbar-nav a.active {
+  background-color: var(--primary-color);
+  color: #fff;
+}
+
+.bg-primary-color {
+  background-color: var(--primary-color);
+}
+
+.text-primary-color {
+  color: var(--primary-color);
+}
+
+.border-primary-color {
+  border-color: var(--primary-color);
+}
+
+.text-black-alternative {
+  color: var(--black-alternative);
+}
+
+.mt-6 {
+  margin-top: 4rem;
+}
+
+.mb-6 {
+  margin-bottom: 4rem;
+}
+
+.bar {
+  font-size: clamp(1.15rem, 2.3vw, 2.2rem);
+  letter-spacing: 0;
+  margin-inline: calc(50% - 50vw);
+  overflow: hidden;
+  padding-inline: max(1rem, calc((100vw - 1140px) / 2));
+}
+
+.bar img {
+  height: 24px;
+  margin-inline: 0.75rem;
+}
+
+.home-section header p {
+  border-left: 4px solid var(--primary-color);
+  border-radius: 10px;
+  font-size: 18px;
+  padding-left: 22px;
+}
+
+.home-section .display-2 {
+  max-width: 720px;
+}
+
+.home-section .character img {
+  max-height: 520px;
+  max-width: min(100%, 360px);
+  object-fit: contain;
+}
+
+.stats-bar {
+  max-width: 620px;
+}
+
+.stat {
+  min-height: 86px;
+  padding-block: 0.75rem;
+}
+
+.stat h3 {
+  color: var(--black-alternative);
+  line-height: 1.1;
+}
+
+section.about {
+  overflow: hidden;
+}
+
+section.about .characters {
+  min-height: 360px;
+}
+
+section.about .characters .image img {
+  border-radius: 16px;
+  max-width: 280px;
+  width: 100%;
+}
+
+section.about .characters .image:nth-child(2) {
+  left: 34%;
+  top: 45%;
+}
+
+section.about .characters .image:nth-child(3) {
+  left: 56%;
+  top: 70px;
+}
+
+section.about header p.text {
+  font-size: 18px;
+}
+
+section.about .features {
+  margin-top: 3rem;
+}
+
+section.about .features .feature .title img {
+  margin-top: -7px;
+  width: 50px;
+}
+
+.btn-fill,
+.btn-outline {
+  padding: 0.65rem 1.25rem;
+  border-radius: 0.5rem;
+  font-weight: 600;
+  text-decoration: none;
+  border: 1px solid var(--primary-color);
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.btn-fill {
+  background-color: var(--primary-color);
+  border-color: var(--primary-color);
+  color: #fff;
+}
+
+.btn-fill:hover,
+.btn-fill:focus {
+  background-color: #050070;
+  border-color: #050070;
+  color: #fff;
+}
+
+.btn-outline {
+  background-color: transparent;
+  color: var(--primary-color);
+}
+
+.btn-outline:hover,
+.btn-outline:focus {
+  background-color: var(--primary-color);
+  color: #fff;
+}
+
+.page-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.card-metric {
+  border: 0;
+  border-left: 4px solid #0d6efd;
+  box-shadow: 0 0.25rem 1rem rgba(17, 24, 39, 0.06);
+}
+
+.table-card,
+.form-card,
+.details-card {
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 0.5rem;
+  box-shadow: 0 0.25rem 1rem rgba(17, 24, 39, 0.04);
+}
+
+.table-card {
+  overflow: hidden;
+}
+
+.table-card .table {
+  margin-bottom: 0;
+}
+
+.form-card,
+.details-card {
+  padding: 1rem;
+}
+
+.action-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.badge-soft {
+  background: #eef2ff;
+  color: #3730a3;
+}
+
+.section-header h5 {
+  color: var(--primary-color);
+}
+
+.member-form-shell {
+  background: #fff;
+}
+
+.member-table-wrap {
+  background: var(--surface-color);
+  border-radius: 0.75rem;
+}
+
+.member-table {
+  margin-bottom: 0;
+}
+
+.member-table thead th {
+  color: #5b6475;
+  font-size: 0.95rem;
+  font-weight: 700;
+  padding: 1rem;
+}
+
+.member-table td {
+  border-top: 1px solid var(--border-table-color);
+  padding: 1rem;
+}
+
+.avatar img {
+  height: 40px;
+  object-fit: cover;
+  width: 40px;
+}
+
+.dropdown-item img {
+  height: 20px;
+  object-fit: contain;
+  width: 20px;
+}
+
+.action img[alt='action icon'] {
+  height: 24px;
+  width: 24px;
+}
+
+.card-details {
+  margin-top: 4rem;
+}
+
+.member-profile-photo {
+  border: 3px solid #fff;
+  height: 120px;
+  margin-top: -60px;
+  object-fit: cover;
+  width: 120px;
+}
+
+.health-icon {
+  align-items: center;
+  border-radius: 50%;
+  display: flex;
+  height: 40px;
+  justify-content: center;
+  margin-right: 1rem;
+  width: 40px;
+}
+
+.icon-box {
+  align-items: center;
+  background: #f3f4ff;
+  border-radius: 0.75rem;
+  display: inline-flex;
+  height: 50px;
+  justify-content: center;
+  min-width: 50px;
+  width: 50px;
+}
+
+.plan-card {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.plan-card:hover {
+  box-shadow: 0 0.75rem 1.5rem rgba(17, 24, 39, 0.12) !important;
+  transform: translateY(-4px);
+}
+
+.trainer-table-wrap {
+  background: var(--surface-color);
+  border: 1px solid var(--border-table-color);
+  border-radius: 0.75rem;
+  box-shadow: 0 0.25rem 1rem rgba(17, 24, 39, 0.04);
+  overflow: visible;
+}
+
+.trainer-table {
+  margin-bottom: 0;
+}
+
+.trainer-table thead th {
+  color: #5b6475;
+  font-size: 0.85rem;
+  padding: 1rem;
+  text-transform: uppercase;
+}
+
+.trainer-table td {
+  border-top: 1px solid var(--border-table-color);
+  padding: 1rem;
+}
+
+.trainer-table td img[alt='action icon'] {
+  cursor: pointer;
+  height: 24px;
+  width: 24px;
+}

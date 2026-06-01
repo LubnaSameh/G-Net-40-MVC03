@@ -1,0 +1,63 @@
+@model Member
+@{
+    ViewData["Title"] = "Health Record";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow">
+                <div class="card-header bg-primary-color text-white text-center py-4">
+                    <h3 class="mb-1">@Model.Name Health Record</h3>
+                </div>
+
+                <div class="card-body p-4">
+                    <div class="row g-4">
+                        <div class="col-md-6">
+                            <div class="card border-0 bg-light p-4 h-100">
+                                <div class="d-flex align-items-center mb-2">
+                                    <div class="health-icon bg-primary-color"><span class="text-white fw-bold">H</span></div>
+                                    <h6 class="text-muted mb-0">Height</h6>
+                                </div>
+                                <h4 class="text-primary-color mb-0">@Model.HealthRecord.Height<small> cm</small></h4>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="card border-0 bg-light p-4 h-100">
+                                <div class="d-flex align-items-center mb-2">
+                                    <div class="health-icon bg-primary-color"><span class="text-white fw-bold">W</span></div>
+                                    <h6 class="text-muted mb-0">Weight</h6>
+                                </div>
+                                <h4 class="text-primary-color mb-0">@Model.HealthRecord.Weight<small> kg</small></h4>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="card border-0 bg-light p-4 h-100">
+                                <div class="d-flex align-items-center mb-2">
+                                    <div class="health-icon bg-danger"><span class="text-white fw-bold">B</span></div>
+                                    <h6 class="text-muted mb-0">Blood Type</h6>
+                                </div>
+                                <h4 class="text-danger mb-0">@Model.HealthRecord.BloodType</h4>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="card border-0 bg-light p-4 h-100">
+                                <div class="d-flex align-items-center mb-2">
+                                    <div class="health-icon bg-warning"><span class="text-white fw-bold">N</span></div>
+                                    <h6 class="text-muted mb-0">Note</h6>
+                                </div>
+                                <h4 class="text-danger mb-0">@(Model.HealthRecord.Note ?? "No notes")</h4>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card-footer bg-white border-0 px-0 pb-0 pt-4">
+                        <a asp-action="Index" class="btn btn-fill w-100">Back to List</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

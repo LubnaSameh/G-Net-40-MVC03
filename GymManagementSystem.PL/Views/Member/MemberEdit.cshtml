@@ -1,0 +1,19 @@
+@model MemberFormViewModel
+@{
+    ViewData["Title"] = "Edit Member";
+    ViewData["SubmitText"] = "Done";
+}
+
+<header class="mb-4">
+    <h3 class="text-primary-color">Edit Member</h3>
+</header>
+
+<div class="member-form-shell">
+    <form asp-action="MemberEdit" method="post">
+        <partial name="_Form" model="Model" />
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,0 +1,16 @@
+@model SessionFormViewModel
+@{
+    ViewData["Title"] = "Edit Session";
+    ViewData["SubmitText"] = "Save Session";
+}
+
+<div class="page-title"><h1 class="h3">Edit Session</h1></div>
+<div class="form-card">
+    <form asp-action="Edit" method="post">
+        <partial name="_Form" model="Model" />
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
